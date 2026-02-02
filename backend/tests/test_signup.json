@@ -1,0 +1,8 @@
+{
+  "email": "test_auth_002@example.com",
+  "password": "SecurePass123!",
+  "full_name": "Test User",
+  "interests": ["Python", "Data Science"],
+  "preferred_duration": "medium",
+  "skill_level": "beginner"
+}

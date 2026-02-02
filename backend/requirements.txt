@@ -1,0 +1,19 @@
+# EduTube Backend Requirements
+# Let pip resolve compatible versions
+
+# Core Framework
+fastapi>=0.100.0
+uvicorn[standard]>=0.20.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Authentication
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+python-multipart>=0.0.5
+
+# Supabase
+supabase>=2.0.0
+
+# Environment
+python-dotenv>=1.0.0

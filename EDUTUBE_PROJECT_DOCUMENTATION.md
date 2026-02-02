@@ -1766,9 +1766,9 @@ Solution:
                  ▼
 ┌─────────────────────────────────────────────────────────────┐
 │ VIDEO PLAYBACK                                              │
-│ • Frontend: VideoPlayer.jsx loads video from Supabase      │
-│ • Frontend: Sets interval to track watch time              │
-│ • Every 10 seconds:                                        │
+│ • Frontend: VideoPlayer.jsx loads video from Supabase       │
+│ • Frontend: Sets interval to track watch time               │
+│ • Every 10 seconds:                                         │
 │   - Calculate: current_time, completion%                   │
 │   - POST /interactions/watch                               │
 │   - Body: {user_id, video_id, watch_duration, completion%} │

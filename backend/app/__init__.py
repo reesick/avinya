@@ -1,0 +1,3 @@
+"""
+EduTube Backend App
+"""

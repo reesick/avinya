@@ -4,31 +4,36 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class', // Enable dark mode
   theme: {
     extend: {
       colors: {
-        // Shifting from basic blue to "Deep Space" & "Electric" tones
-        dark: {
-          950: '#030507', // Richer than slate-950
-          900: '#070a13',
-          800: '#111622',
+        // Pure white theme colors
+        white: {
+          50: '#ffffff', // Pure white
+          100: '#fafafa', // Very light gray
+          200: '#f5f5f5', // Light gray
+          300: '#e5e5e5', // Soft gray
+          400: '#d4d4d4', // Light medium gray
+          500: '#a3a3a3', // Medium gray
         },
         accent: {
-          glow: '#6366f1', // Electric Indigo
-          cyan: '#22d3ee',
-          fuchsia: '#d946ef',
+          blue: '#2563eb', // Clean blue
+          gray: '#6b7280', // Neutral gray
+          dark: '#1f2937', // Dark gray for text
+          light: '#f3f4f6', // Light background
         },
         primary: {
-          50: '#f5f7ff',
-          100: '#ebf0fe',
-          200: '#ced9fd',
-          300: '#a1b6fb',
-          400: '#6d8bf7',
-          500: '#4361ee', // A more "intelligent" vibrant blue
-          600: '#3042e3',
-          700: '#2633c5',
-          800: '#242da0',
-          900: '#232a7f',
+          50: '#ffffff',
+          100: '#f8fafc',
+          200: '#f1f5f9',
+          300: '#e2e8f0',
+          400: '#cbd5e1',
+          500: '#94a3b8',
+          600: '#64748b',
+          700: '#475569',
+          800: '#334155',
+          900: '#1e293b',
         },
       },
       animation: {

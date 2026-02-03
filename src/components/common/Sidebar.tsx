@@ -10,7 +10,7 @@ const Sidebar = () => {
   return (
     <aside 
       className={`
-        relative z-50 flex flex-col bg-slate-900/80 backdrop-blur-xl border-r border-white/5 
+        relative z-50 flex flex-col bg-white/90 backdrop-blur-xl border-r border-gray-200 
         transition-all duration-500 ease-in-out
         ${isSidebarOpen ? 'w-72' : 'w-20'}
       `}
@@ -18,11 +18,11 @@ const Sidebar = () => {
       <div className="flex items-center gap-3 p-6 mb-6">
         <div className="relative group p-2">
           <div className="absolute inset-0 bg-blue-500 rounded-lg blur opacity-40 group-hover:opacity-60 transition-opacity" />
-          <Hexagon className="relative w-8 h-8 text-blue-400 rotate-90" />
+          <Hexagon className="relative w-8 h-8 text-blue-600 rotate-90" />
         </div>
         <h1 
           className={`
-            font-bold text-2xl tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent
+            font-bold text-2xl tracking-tight bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent
             transition-all duration-300
             ${isSidebarOpen ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4 absolute'}
           `}
@@ -33,11 +33,11 @@ const Sidebar = () => {
 
       <nav className="flex-1 px-3 space-y-2">
         {[
-          { to: '/dashboard', label: 'Dashboard', icon: Home, color: 'text-cyan-400', glow: 'shadow-cyan-500/20' },
-          { to: '/watch/3d02dc56-0f53-4edf-bee3-20b7ff55a282', label: 'Watch', icon: Video, color: 'text-violet-400', glow: 'shadow-violet-500/20' },
-          { to: '/analytics', label: 'Analytics', icon: BarChart3, color: 'text-emerald-400', glow: 'shadow-emerald-500/20' },
-          { to: '/upload', label: 'Upload', icon: Upload, color: 'text-pink-400', glow: 'shadow-pink-500/20' },
-          { to: '/profile', label: 'Profile', icon: User, color: 'text-amber-400', glow: 'shadow-amber-500/20' },
+          { to: '/dashboard', label: 'Dashboard', icon: Home, color: 'text-cyan-600', glow: 'shadow-cyan-500/20' },
+          { to: '/watch/3d02dc56-0f53-4edf-bee3-20b7ff55a282', label: 'Watch', icon: Video, color: 'text-violet-600', glow: 'shadow-violet-500/20' },
+          { to: '/analytics', label: 'Analytics', icon: BarChart3, color: 'text-emerald-600', glow: 'shadow-emerald-500/20' },
+          { to: '/upload', label: 'Upload', icon: Upload, color: 'text-pink-600', glow: 'shadow-pink-500/20' },
+          { to: '/profile', label: 'Profile', icon: User, color: 'text-amber-600', glow: 'shadow-amber-500/20' },
         ].map((item) => (
           <NavLink
             key={item.to}
@@ -45,8 +45,8 @@ const Sidebar = () => {
             className={({ isActive }) =>
               `group relative flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-300 ${
                 isActive
-                  ? 'bg-gradient-to-r from-white/10 to-transparent text-white shadow-lg border border-white/5'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                  ? 'bg-gradient-to-r from-blue-50 to-transparent text-gray-900 shadow-lg border border-blue-200'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
               }`
             }
           >
@@ -68,7 +68,7 @@ const Sidebar = () => {
                 </span>
 
                 {isActive && (
-                  <div className="absolute left-0 w-1 h-8 bg-gradient-to-b from-blue-400 to-purple-500 rounded-r-full" />
+                  <div className="absolute left-0 w-1 h-8 bg-gradient-to-b from-blue-500 to-purple-600 rounded-r-full" />
                 )}
               </>
             )}
@@ -105,7 +105,7 @@ const Sidebar = () => {
         <button
           className={`
             w-full flex items-center gap-3 px-4 py-3 rounded-xl
-            text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 
+            text-gray-600 hover:text-red-600 hover:bg-red-50 
             transition-all duration-200 group
           `}
           onClick={logout}

@@ -84,9 +84,9 @@ const WatchPage = () => {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="card-premium px-6 py-4 text-gray-200">
+        <div className="bg-white px-6 py-4 rounded-lg border border-gray-200 text-gray-700">
           <div className="flex items-center gap-3">
-            <div className="w-5 h-5 border-2 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
+            <div className="w-5 h-5 border-2 border-gray-500 border-t-transparent rounded-full animate-spin"></div>
             Loading video...
           </div>
         </div>
@@ -97,7 +97,7 @@ const WatchPage = () => {
   if (error || !video) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="card-premium px-6 py-4 text-red-200">
+        <div className="bg-white px-6 py-4 rounded-lg border border-gray-200 text-red-700">
           {error || 'Video not found'}
         </div>
       </div>
@@ -109,24 +109,24 @@ const WatchPage = () => {
 
   return (
     <div className="space-y-8">
-      <section className="card-premium p-6 md:p-8 relative overflow-hidden">
-        <div className="absolute -top-10 -right-10 w-48 h-48 bg-purple-500/30 rounded-full blur-3xl animate-blob" />
-        <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-cyan-500/30 rounded-full blur-3xl animate-blob-reverse" />
+      <section className="bg-white rounded-lg border border-gray-200 p-6 md:p-8 relative overflow-hidden">
+        <div className="absolute -top-10 -right-10 w-48 h-48 bg-gray-100 rounded-full blur-3xl animate-blob" />
+        <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-gray-200 rounded-full blur-3xl animate-blob-reverse" />
         <div className="relative flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-gray-800 flex items-center justify-center">
             <Film size={20} className="text-white" />
           </div>
           <div>
-            <p className="text-sm text-gray-300">Now Watching</p>
-            <h1 className="text-2xl md:text-3xl font-bold text-white">{video.title}</h1>
+            <p className="text-sm text-gray-600">Now Watching</p>
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">{video.title}</h1>
           </div>
         </div>
-        <p className="text-sm text-gray-400 max-w-3xl">{video.description}</p>
+        <p className="text-sm text-gray-600 max-w-3xl">{video.description}</p>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
-          <div className="card-hover p-3">
+          <div className="bg-white rounded-lg border border-gray-200 p-3">
             <VideoPlayer
               videoId={video.id}
               videoUrl={video.video_url}
@@ -142,16 +142,16 @@ const WatchPage = () => {
               console.log('🎯 [WatchPage] Take Quiz button clicked')
               openQuiz()
             }}
-            className="w-full py-3 px-6 bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white font-semibold rounded-lg transition-all shadow-lg hover:shadow-purple-500/50 flex items-center justify-center gap-2"
+            className="w-full py-3 px-6 bg-gray-900 hover:bg-gray-800 text-white font-semibold rounded-lg transition-all shadow-lg flex items-center justify-center gap-2"
           >
             <Sparkles size={20} />
             Take Quiz on This Video
           </button>
         </div>
-        <div className="card-hover p-4">
+        <div className="bg-white rounded-lg border border-gray-200 p-4">
           <div className="flex items-center gap-2 mb-3">
-            <Sparkles size={16} className="text-yellow-300" />
-            <p className="text-sm text-gray-300">AI Notes</p>
+            <Sparkles size={16} className="text-gray-600" />
+            <p className="text-sm text-gray-700">AI Notes</p>
           </div>
           <NotePanel notes="Auto-generated notes will appear here based on your learning progress." />
         </div>
@@ -159,10 +159,10 @@ const WatchPage = () => {
 
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <ListVideo size={18} className="text-cyan-300" />
-          <h2 className="text-xl font-semibold text-white">Recommended Next</h2>
+          <ListVideo size={18} className="text-gray-700" />
+          <h2 className="text-xl font-semibold text-gray-900">Recommended Next</h2>
         </div>
-        <div className="card-premium p-6">
+        <div className="bg-white rounded-lg border border-gray-200 p-6">
           <VideoGrid
             videos={
               recData?.recommendations?.slice(0, 3).map((rec) => ({
@@ -190,7 +190,7 @@ const WatchPage = () => {
             }
           />
           <div className="mt-6 text-right">
-            <span className="inline-flex items-center gap-2 text-sm text-cyan-300">
+            <span className="inline-flex items-center gap-2 text-sm text-gray-700">
               View more recommendations <ChevronRight size={16} />
             </span>
           </div>

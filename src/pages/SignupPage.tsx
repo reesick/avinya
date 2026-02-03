@@ -109,27 +109,27 @@ const SignupPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center px-4 overflow-hidden relative">
-      {/* Animated background */}
-      <div className="fixed inset-0 opacity-30">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
+    <div className="min-h-screen bg-white flex items-center justify-center px-4 overflow-hidden relative">
+      {/* Subtle background */}
+      <div className="fixed inset-0 opacity-5">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gray-200 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-gray-300 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
       </div>
 
       <div className="relative z-10 w-full max-w-md">
         <div className="hidden lg:block absolute -left-32 top-1/2 -translate-y-1/2 w-64 h-64">
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-3xl blur-2xl"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-200 rounded-3xl blur-2xl"></div>
         </div>
 
         {/* Form Container */}
-        <div className="relative bg-gradient-to-br from-slate-800/40 to-slate-700/30 backdrop-blur-xl rounded-2xl border border-slate-600/20 p-8 shadow-2xl">
+        <div className="relative bg-white rounded-2xl border border-gray-200 p-8 shadow-lg">
           {/* Header */}
           <div className="space-y-2 mb-8">
-            <div className="flex items-center gap-2 text-transparent bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text mb-4">
+            <div className="flex items-center gap-2 text-gray-600 mb-4">
               <Sparkles size={24} />
             </div>
-            <h1 className="text-3xl font-bold text-white">Join EduTube</h1>
-            <p className="text-gray-400">Start your learning adventure today</p>
+            <h1 className="text-3xl font-bold text-gray-900">Join EduTube</h1>
+            <p className="text-gray-600">Start your learning adventure today</p>
           </div>
 
           {/* Progress Steps */}
@@ -138,7 +138,7 @@ const SignupPage = () => {
               <div
                 key={s}
                 className={`h-1 flex-1 rounded-full transition-all ${
-                  s <= step ? 'bg-gradient-to-r from-purple-500 to-pink-500' : 'bg-slate-700/50'
+                  s <= step ? 'bg-gray-800' : 'bg-gray-200'
                 }`}
               ></div>
             ))}
@@ -146,8 +146,8 @@ const SignupPage = () => {
 
           {/* Error Message */}
           {error && (
-            <div className="mb-6 p-4 rounded-lg bg-red-500/10 border border-red-500/30 text-red-200 text-sm flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-red-400"></div>
+            <div className="mb-6 p-4 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-red-500"></div>
               {error}
             </div>
           )}
@@ -157,7 +157,7 @@ const SignupPage = () => {
               <>
                 {/* Full Name Input */}
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-300">Full Name</label>
+                  <label className="text-sm font-semibold text-gray-700">Full Name</label>
                   <div className="relative">
                     <User size={18} className="absolute left-3 top-3.5 text-gray-500" />
                     <input
@@ -168,7 +168,7 @@ const SignupPage = () => {
                         setError('')
                       }}
                       placeholder="John Doe"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-700/50 border border-slate-600/30 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-purple-500/50 focus:bg-slate-700/70 transition-all"
+                      className="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:border-gray-500 focus:bg-white transition-all"
                     />
                   </div>
                 </div>
@@ -177,7 +177,7 @@ const SignupPage = () => {
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="w-full py-3 px-4 rounded-lg bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-pink-500/50 flex items-center justify-center gap-2"
+                    className="w-full py-3 px-4 rounded-lg bg-gray-900 hover:bg-gray-800 text-white font-semibold transition-all duration-300 hover:shadow-lg flex items-center justify-center gap-2"
                   >
                     Next Step
                     <ArrowRight size={18} />
@@ -188,7 +188,7 @@ const SignupPage = () => {
               <>
                 {/* Email Input */}
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-300">Email Address</label>
+                  <label className="text-sm font-semibold text-gray-700">Email Address</label>
                   <div className="relative">
                     <Mail size={18} className="absolute left-3 top-3.5 text-gray-500" />
                     <input
@@ -199,14 +199,14 @@ const SignupPage = () => {
                         setError('')
                       }}
                       placeholder="you@example.com"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-700/50 border border-slate-600/30 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-purple-500/50 focus:bg-slate-700/70 transition-all"
+                      className="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:border-gray-500 focus:bg-white transition-all"
                     />
                   </div>
                 </div>
 
                 {/* Password Input */}
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-300">Password</label>
+                  <label className="text-sm font-semibold text-gray-700">Password</label>
                   <div className="relative">
                     <Lock size={18} className="absolute left-3 top-3.5 text-gray-500" />
                     <input
@@ -217,7 +217,7 @@ const SignupPage = () => {
                         setError('')
                       }}
                       placeholder="••••••••"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-700/50 border border-slate-600/30 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-purple-500/50 focus:bg-slate-700/70 transition-all"
+                      className="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:border-gray-500 focus:bg-white transition-all"
                     />
                   </div>
 
@@ -235,12 +235,12 @@ const SignupPage = () => {
                                   : i < 3
                                   ? 'bg-yellow-500'
                                   : 'bg-green-500'
-                                : 'bg-slate-700/30'
+                                : 'bg-gray-200'
                             }`}
                           ></div>
                         ))}
                       </div>
-                      <p className="text-xs text-gray-400">
+                      <p className="text-xs text-gray-500">
                         {passwordStrength() < 2
                           ? 'Weak password'
                           : passwordStrength() < 3
@@ -253,7 +253,7 @@ const SignupPage = () => {
 
                 {/* Confirm Password Input */}
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-300">Confirm Password</label>
+                  <label className="text-sm font-semibold text-gray-700">Confirm Password</label>
                   <div className="relative">
                     <Lock size={18} className="absolute left-3 top-3.5 text-gray-500" />
                     <input
@@ -264,22 +264,22 @@ const SignupPage = () => {
                         setError('')
                       }}
                       placeholder="••••••••"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-700/50 border border-slate-600/30 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-purple-500/50 focus:bg-slate-700/70 transition-all"
+                      className="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:border-gray-500 focus:bg-white transition-all"
                     />
                     {form.confirmPassword && form.password === form.confirmPassword && (
-                      <CheckCircle2 size={18} className="absolute right-3 top-3.5 text-green-400" />
+                      <CheckCircle2 size={18} className="absolute right-3 top-3.5 text-green-600" />
                     )}
                   </div>
                 </div>
 
                 {/* Benefits */}
-                <div className="grid grid-cols-2 gap-2 pt-2 text-xs text-gray-400">
+                <div className="grid grid-cols-2 gap-2 pt-2 text-xs text-gray-500">
                   <div className="flex items-center gap-1">
-                    <Zap size={14} className="text-purple-400" />
+                    <Zap size={14} className="text-gray-600" />
                     <span>Instant access</span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Zap size={14} className="text-purple-400" />
+                    <Zap size={14} className="text-gray-600" />
                     <span>Personalized</span>
                   </div>
                 </div>
@@ -292,14 +292,14 @@ const SignupPage = () => {
                       setStep(1)
                       setError('')
                     }}
-                    className="flex-1 py-3 px-4 rounded-lg border border-slate-600/30 text-white font-semibold hover:bg-slate-700/30 transition-all"
+                    className="flex-1 py-3 px-4 rounded-lg border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 transition-all"
                   >
                     Back
                   </button>
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="flex-1 py-3 px-4 rounded-lg bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-pink-500/50 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="flex-1 py-3 px-4 rounded-lg bg-gray-900 hover:bg-gray-800 text-white font-semibold transition-all duration-300 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {isLoading ? (
                       <>
@@ -322,14 +322,14 @@ const SignupPage = () => {
           {step === 1 && (
             <>
               <div className="my-6 flex items-center gap-3">
-                <div className="flex-1 h-px bg-gradient-to-r from-transparent to-slate-600/50"></div>
+                <div className="flex-1 h-px bg-gradient-to-r from-transparent to-gray-300"></div>
                 <span className="text-sm text-gray-500">Already have an account?</span>
-                <div className="flex-1 h-px bg-gradient-to-l from-transparent to-slate-600/50"></div>
+                <div className="flex-1 h-px bg-gradient-to-l from-transparent to-gray-300"></div>
               </div>
 
               <Link
                 to="/login"
-                className="block w-full py-3 px-4 rounded-lg border border-slate-600/30 text-white text-center font-semibold hover:bg-slate-700/30 transition-all"
+                className="block w-full py-3 px-4 rounded-lg border border-gray-300 text-gray-700 text-center font-semibold hover:bg-gray-50 transition-all"
               >
                 Sign In
               </Link>
@@ -341,11 +341,11 @@ const SignupPage = () => {
         {step === 1 && (
           <p className="text-center text-sm text-gray-500 mt-6">
             By signing up, you agree to our{' '}
-            <a href="#" className="text-purple-400 hover:text-purple-300">
+            <a href="#" className="text-gray-700 hover:text-gray-900">
               Terms of Service
             </a>
             {' '}and{' '}
-            <a href="#" className="text-purple-400 hover:text-purple-300">
+            <a href="#" className="text-gray-700 hover:text-gray-900">
               Privacy Policy
             </a>
           </p>

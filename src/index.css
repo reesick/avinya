@@ -4,71 +4,79 @@
 
 @layer base {
   body {
-    /* Deep midnight base with a subtle radial tint - cleaner and darker */
-    @apply bg-slate-950 text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-50;
+    /* Clean white base theme */
+    @apply bg-white-50 text-gray-900 antialiased selection:bg-blue-100 selection:text-blue-900;
     
     background-image: 
-      radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
-      radial-gradient(circle at 90% 80%, rgba(34, 211, 238, 0.08) 0%, transparent 40%);
+      radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.05) 0%, transparent 40%);
   }
 }
 
 @layer components {
-  /* Solid Card - Human Design */
+  /* Solid Card - Modern White Design */
   .card-solid {
-    @apply relative rounded-xl border border-slate-800 bg-slate-900 shadow-sm;
+    @apply relative rounded-xl border border-gray-100 bg-white-50 shadow-sm hover:shadow-md transition-all duration-200;
   }
 
   /* Card with subtle depth */
   .card-elevated {
-    @apply card-solid shadow-md hover:shadow-lg transition-shadow duration-200;
+    @apply card-solid shadow-lg hover:shadow-xl transition-all duration-300;
   }
 
-  /* Legacy glass card */
+  /* Premium glass card */
   .card-premium {
-    @apply relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 
-           backdrop-blur-md shadow-xl transition-all duration-300;
+    @apply relative overflow-hidden rounded-2xl border border-gray-100 bg-white-50/80 
+           backdrop-blur-xl shadow-xl transition-all duration-300 hover:shadow-2xl;
   }
 
   /* Interactive Hover Card */
   .card-hover {
-    @apply card-premium hover:border-slate-700 hover:bg-slate-800/80 hover:-translate-y-1 
-           hover:shadow-2xl hover:shadow-indigo-500/10;
+    @apply card-premium hover:border-blue-200 hover:bg-white-50 hover:-translate-y-1 
+           hover:shadow-2xl hover:shadow-blue-500/10;
   }
   
-  /* Gradient text utility */
+  /* Modern Gradient text utility */
   .text-gradient-primary {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-indigo-500;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600;
   }
 
-  /* Refined Gradient Badge */
+  /* Modern Badge */
   .badge-premium {
-    @apply inline-flex items-center px-3 py-1 rounded-full border border-slate-700/50
-           bg-slate-800/50 backdrop-blur-sm text-slate-300 text-xs font-medium
-           shadow-inner hover:bg-slate-800 transition-colors;
+    @apply inline-flex items-center px-3 py-1.5 rounded-full border border-blue-100
+           bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 text-xs font-semibold
+           shadow-sm hover:shadow-md transition-all duration-200;
   }
   
-  /* Button Styles */
+  /* Modern Button Styles */
   .btn-primary {
-    @apply relative overflow-hidden px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 
-           text-white font-medium shadow-lg shadow-indigo-500/25 
-           hover:shadow-indigo-500/40 hover:-translate-y-0.5 active:translate-y-0
-           transition-all duration-200;
+    @apply relative overflow-hidden px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 
+           text-white font-semibold shadow-lg hover:shadow-xl hover:from-blue-700 hover:to-indigo-700 
+           hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200;
   }
   
   .btn-secondary {
-    @apply px-6 py-2.5 rounded-xl border border-slate-700 bg-slate-800/50 
-           text-slate-300 font-medium hover:bg-slate-800 hover:text-white
-           transition-all duration-200;
+    @apply px-6 py-3 rounded-xl border border-gray-200 bg-white-50 
+           text-gray-700 font-semibold hover:bg-gray-100 hover:border-gray-300 hover:text-gray-900
+           transition-all duration-200 shadow-sm hover:shadow-md;
   }
 }
 
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600;
   }
   
   .glass-panel {
-    @apply bg-slate-900/70 backdrop-blur-xl border border-slate-800/50;
+    @apply bg-white-50/90 backdrop-blur-xl border border-gray-100/50 shadow-lg;
+  }
+  
+  /* Modern utility classes */
+  .gradient-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  .hover-lift {
+    @apply transition-transform duration-200 hover:-translate-y-1;
   }
 }

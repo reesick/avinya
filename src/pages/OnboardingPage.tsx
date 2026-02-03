@@ -111,17 +111,17 @@ const OnboardingPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 via-blue-50 to-purple-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-white flex items-center justify-center p-4">
       <div className="w-full max-w-2xl">
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 mb-4">
-            <BookOpen className="w-10 h-10 text-primary-600" />
+            <BookOpen className="w-10 h-10 text-gray-700" />
             <h1 className="text-3xl font-bold text-gray-900">Avinya</h1>
           </div>
           <p className="text-gray-600">Let's personalize your learning journey</p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl p-8">
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-lg p-8">
           <ProgressBar progress={progress} className="mb-8" height="sm" />
 
           {/* Step 1: Name */}
@@ -229,8 +229,8 @@ const OnboardingPage = () => {
                     }
                     className={`w-full p-4 rounded-lg border-2 text-left transition-all ${
                       formData.timeAvailability === option
-                        ? 'border-primary-500 bg-primary-50'
-                        : 'border-gray-200 hover:border-primary-300'
+                        ? 'border-gray-800 bg-gray-50'
+                        : 'border-gray-200 hover:border-gray-400'
                     }`}
                   >
                     <span className="font-medium text-gray-900">{option}</span>

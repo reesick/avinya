@@ -30,7 +30,7 @@ class DeepSeekQuizGenerator:
         video_category: str,
         video_topic: str,
         video_description: str = "",
-        num_questions: int = 5,
+        num_questions: int = 8,
         difficulty: str = "intermediate"
     ) -> List[Dict]:
         """
@@ -98,34 +98,36 @@ class DeepSeekQuizGenerator:
     ) -> str:
         """Create the prompt for DeepSeek API"""
         
-        prompt = f"""Generate {num_questions} multiple-choice quiz questions for a video about:
+        prompt = f"""You are creating a quiz specifically about: "{title}" in the {category} category.
 
-Title: {title}
-Category: {category}
-Topic: {topic}
-Description: {description or "N/A"}
-Difficulty Level: {difficulty}
+IMPORTANT: Questions MUST be directly related to: {topic}
+Video Description: {description or "N/A"}
+Difficulty: {difficulty}
 
-Requirements:
-1. Questions should test understanding of key concepts from this topic
-2. Each question should have 4 options (A, B, C, D)
-3. Include the correct answer index (0-3)
-4. Provide a brief explanation for each correct answer
-5. Questions should be clear and educational
-6. Match the difficulty level: {difficulty}
+Generate {num_questions} multiple-choice questions that:
+1. Are SPECIFIC to "{topic}" - NOT generic {category} questions
+2. Test understanding of concepts from "{title}"
+3. Have 4 distinct options (avoid obvious wrong answers)
+4. Include correct answer index (0-3)
+5. Provide clear explanations
+6. Match {difficulty} difficulty level
 
-Return ONLY a JSON array in this exact format:
+Example of GOOD (specific) vs BAD (generic):
+✓ GOOD: "In {title}, what is the primary purpose of X?"
+✗ BAD: "What is {category}?" (too generic)
+
+Return ONLY valid JSON array:
 [
   {{
-    "text": "Question text here?",
+    "text": "Specific question about {topic}?",
     "options": ["Option A", "Option B", "Option C", "Option D"],
     "correctAnswer": 0,
-    "explanation": "Explanation of why this is correct",
-    "concept": "Main concept being tested"
+    "explanation": "Why this answer is correct for {topic}",
+    "concept": "Specific concept from {topic}"
   }}
 ]
 
-Generate {num_questions} questions now:"""
+Generate {num_questions} topic-specific questions now:"""
         
         return prompt
     

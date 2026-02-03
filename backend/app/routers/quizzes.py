@@ -28,7 +28,7 @@ async def get_profile_id(user_id: str) -> str:
 @router.post("/generate/{video_id}")
 async def generate_quiz_for_video(
     video_id: str,
-    num_questions: int = 5,
+    num_questions: int = 8,
     current_user: str = Depends(get_current_user),
 ):
     """
@@ -36,12 +36,12 @@ async def generate_quiz_for_video(
     
     Args:
         video_id: Video UUID
-        num_questions: Number of questions (default: 5, max: 10)
+        num_questions: Number of questions (default: 8, max: 10)
     """
     try:
         # Validate num_questions
-        if num_questions < 3 or num_questions > 10:
-            raise HTTPException(status_code=400, detail="num_questions must be between 3 and 10")
+        if num_questions < 5 or num_questions > 10:
+            raise HTTPException(status_code=400, detail="num_questions must be between 5 and 10")
         
         # Get video details
         video_response = supabase.table("videos").select("*").eq("id", video_id).single().execute()

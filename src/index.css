@@ -4,17 +4,71 @@
 
 @layer base {
   body {
-    @apply bg-gray-50 text-gray-900 antialiased;
+    /* Deep midnight base with a subtle radial tint - cleaner and darker */
+    @apply bg-slate-950 text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-50;
+    
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(34, 211, 238, 0.08) 0%, transparent 40%);
+  }
+}
+
+@layer components {
+  /* Solid Card - Human Design */
+  .card-solid {
+    @apply relative rounded-xl border border-slate-800 bg-slate-900 shadow-sm;
+  }
+
+  /* Card with subtle depth */
+  .card-elevated {
+    @apply card-solid shadow-md hover:shadow-lg transition-shadow duration-200;
+  }
+
+  /* Legacy glass card */
+  .card-premium {
+    @apply relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 
+           backdrop-blur-md shadow-xl transition-all duration-300;
+  }
+
+  /* Interactive Hover Card */
+  .card-hover {
+    @apply card-premium hover:border-slate-700 hover:bg-slate-800/80 hover:-translate-y-1 
+           hover:shadow-2xl hover:shadow-indigo-500/10;
+  }
+  
+  /* Gradient text utility */
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-indigo-500;
+  }
+
+  /* Refined Gradient Badge */
+  .badge-premium {
+    @apply inline-flex items-center px-3 py-1 rounded-full border border-slate-700/50
+           bg-slate-800/50 backdrop-blur-sm text-slate-300 text-xs font-medium
+           shadow-inner hover:bg-slate-800 transition-colors;
+  }
+  
+  /* Button Styles */
+  .btn-primary {
+    @apply relative overflow-hidden px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 
+           text-white font-medium shadow-lg shadow-indigo-500/25 
+           hover:shadow-indigo-500/40 hover:-translate-y-0.5 active:translate-y-0
+           transition-all duration-200;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-2.5 rounded-xl border border-slate-700 bg-slate-800/50 
+           text-slate-300 font-medium hover:bg-slate-800 hover:text-white
+           transition-all duration-200;
   }
 }
 
 @layer utilities {
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400;
   }
   
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  .glass-panel {
+    @apply bg-slate-900/70 backdrop-blur-xl border border-slate-800/50;
   }
 }

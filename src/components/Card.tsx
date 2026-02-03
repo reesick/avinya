@@ -11,13 +11,19 @@ const Card = ({ children, className = '', onClick, hover = false }: CardProps) =
   return (
     <div
       onClick={onClick}
-      className={`bg-white rounded-lg shadow-sm border border-gray-200 ${
-        hover ? 'hover:shadow-md transition-shadow cursor-pointer' : ''
-      } ${className}`}
+      className={`
+        ${hover ? 'card-hover' : 'card-premium'}
+        ${onClick ? 'cursor-pointer' : ''}
+        ${className}
+      `}
     >
+      {/* Subtle shine effect */}
+      <div className="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      
       {children}
     </div>
   )
 }
 
+export { Card }
 export default Card

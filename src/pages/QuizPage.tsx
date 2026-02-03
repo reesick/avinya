@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useLearning } from '../contexts/LearningContext'
-import { api } from '../api/mockApi'
+import { quizService } from '../services/quizService'
 import { Quiz, QuizResult } from '../types'
 import Card from '../components/Card'
 import Button from '../components/Button'
@@ -16,22 +16,26 @@ const QuizPage = () => {
   
   const [quiz, setQuiz] = useState<Quiz | null>(null)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
   const [currentQuestion, setCurrentQuestion] = useState(0)
   const [answers, setAnswers] = useState<number[]>([])
-  const [showFeedback, setShowFeedback] = useState(false)
   const [quizComplete, setQuizComplete] = useState(false)
   const [result, setResult] = useState<QuizResult | null>(null)
+  const [startTime] = useState(Date.now())
 
   useEffect(() => {
     const loadQuiz = async () => {
       if (!videoId) return
       
       try {
-        const response = await api.getQuizByVideoId(videoId)
-        setQuiz(response.data)
-        setAnswers(new Array(response.data.questions.length).fill(-1))
-      } catch (error) {
+        setLoading(true)
+        setError(null)
+        const quizData = await quizService.getQuiz(videoId)
+        setQuiz(quizData)
+        setAnswers(new Array(quizData.questions.length).fill(-1))
+      } catch (error: any) {
         console.error('Failed to load quiz:', error)
+        setError(error.message || 'Failed to load quiz. Please try again.')
       } finally {
         setLoading(false)
       }
@@ -44,39 +48,48 @@ const QuizPage = () => {
     const newAnswers = [...answers]
     newAnswers[currentQuestion] = answer
     setAnswers(newAnswers)
-    setShowFeedback(true)
+    
+    // Automatically move to next question or submit
+    if (currentQuestion < (quiz?.questions.length || 0) - 1) {
+      setCurrentQuestion(currentQuestion + 1)
+    } else {
+      // This is the last question, trigger submission
+      handleSubmit(newAnswers)
+    }
   }
 
-  const handleNext = () => {
+  const handleSubmit = async (finalAnswers: number[]) => {
     if (!quiz) return
 
-    if (currentQuestion < quiz.questions.length - 1) {
-      setCurrentQuestion(currentQuestion + 1)
-      setShowFeedback(false)
-    } else {
-      // Calculate results
-      const correctAnswers = answers.filter(
-        (answer, index) => answer === quiz.questions[index].correctAnswer
-      ).length
+    try {
+      const timeTaken = Math.floor((Date.now() - startTime) / 1000) // in seconds
+      const response = await quizService.submitQuiz({
+        quiz_id: quiz.id,
+        answers: finalAnswers,
+        time_taken: timeTaken,
+      })
 
-      const wrongConcepts = quiz.questions
-        .filter((q, index) => answers[index] !== q.correctAnswer && q.concept)
-        .map(q => q.concept!)
-
+      // Create local result from backend response
       const quizResult: QuizResult = {
         quizId: quiz.id,
         videoId: quiz.videoId,
-        score: (correctAnswers / quiz.questions.length) * 100,
-        totalQuestions: quiz.questions.length,
-        correctAnswers,
-        wrongConcepts,
+        score: response.score,
+        totalQuestions: response.total_questions,
+        correctAnswers: response.correct_answers,
+        wrongConcepts: response.detailed_results
+          .filter(r => !r.is_correct && quiz.questions.find(q => q.question === r.question)?.concept)
+          .map(r => quiz.questions.find(q => q.question === r.question)?.concept!)
+          .filter(Boolean),
         completedAt: new Date(),
-        answers,
+        answers: finalAnswers,
       }
 
       setResult(quizResult)
       submitQuiz(quizResult)
       setQuizComplete(true)
+    } catch (error: any) {
+      console.error('Failed to submit quiz:', error)
+      setError(error.message || 'Failed to submit quiz. Please try again.')
     }
   }
 
@@ -88,13 +101,38 @@ const QuizPage = () => {
     )
   }
 
-  if (!quiz) {
+  if (error || !quiz) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-600">Quiz not found</p>
-        <Button onClick={() => navigate('/dashboard')} className="mt-4">
-          Back to Dashboard
-        </Button>
+        <p className="text-red-600 mb-2">{error || 'Quiz not found'}</p>
+        <p className="text-gray-600 mb-4 text-sm">
+          {error ? 'The quiz may not exist for this video yet.' : 'Please generate a quiz first.'}
+        </p>
+        <div className="flex gap-4 justify-center">
+          <Button 
+            onClick={async () => {
+              if (!videoId) return
+              try {
+                setLoading(true)
+                setError(null)
+                await quizService.generateQuiz(videoId, 5)
+                const quizData = await quizService.getQuiz(videoId)
+                setQuiz(quizData)
+                setAnswers(new Array(quizData.questions.length).fill(-1))
+              } catch (err: any) {
+                setError(err.message || 'Failed to generate quiz')
+              } finally {
+                setLoading(false)
+              }
+            }}
+            className="bg-primary-600 text-white"
+          >
+            Generate Quiz
+          </Button>
+          <Button onClick={() => navigate(`/video/${videoId}`)} variant="outline">
+            Back to Video
+          </Button>
+        </div>
       </div>
     )
   }
@@ -112,12 +150,23 @@ const QuizPage = () => {
         
         <QuizSummary
           result={result}
-          onRetry={() => {
-            setCurrentQuestion(0)
-            setAnswers(new Array(quiz.questions.length).fill(-1))
-            setShowFeedback(false)
+          onRetry={async () => {
+            setLoading(true)
+            setError(null)
             setQuizComplete(false)
             setResult(null)
+            try {
+              // Generate new quiz
+              await quizService.generateQuiz(videoId!, 5)
+              const quizData = await quizService.getQuiz(videoId!)
+              setQuiz(quizData)
+              setAnswers(new Array(quizData.questions.length).fill(-1))
+              setCurrentQuestion(0)
+            } catch (err: any) {
+              setError(err.message || 'Failed to regenerate quiz')
+            } finally {
+              setLoading(false)
+            }
           }}
           onContinue={() => navigate('/dashboard')}
         />
@@ -141,20 +190,8 @@ const QuizPage = () => {
           questionNumber={currentQuestion + 1}
           totalQuestions={quiz.questions.length}
           onAnswer={handleAnswer}
-          showFeedback={showFeedback}
-          selectedAnswer={answers[currentQuestion] !== -1 ? answers[currentQuestion] : undefined}
+          selectedAnswer={answers[currentQuestion]}
         />
-
-        {showFeedback && (
-          <Button
-            onClick={handleNext}
-            size="lg"
-            fullWidth
-            className="mt-6"
-          >
-            {currentQuestion < quiz.questions.length - 1 ? 'Next Question' : 'View Results'}
-          </Button>
-        )}
       </Card>
     </div>
   )

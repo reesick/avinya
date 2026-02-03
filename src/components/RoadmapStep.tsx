@@ -2,7 +2,7 @@ import { RoadmapStep as RoadmapStepType } from '../types'
 import Card from './Card'
 import Tag from './Tag'
 import ProgressBar from './ProgressBar'
-import { CheckCircle2, Circle, Clock } from 'lucide-react'
+import { CheckCircle2, Clock } from 'lucide-react'
 
 interface RoadmapStepProps {
   step: RoadmapStepType

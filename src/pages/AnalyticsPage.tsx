@@ -1,129 +1,313 @@
-import { useLearning } from '../contexts/LearningContext'
-import Card from '../components/Card'
-import StatCard from '../components/StatCard'
-import { BarChart3, TrendingUp, Clock, Target, Award } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { ArrowUpRight, ArrowDownRight, Clock, AlertCircle, CheckCircle2, TrendingUp, Minus, ChevronRight, Flame, Target } from 'lucide-react'
+import { progressService, ProgressOverview, TopicTime, QuizTrend, RecentActivity, SkillProgress } from '../services/progressService'
 
 const AnalyticsPage = () => {
-  const { analytics } = useLearning()
+  const [overview, setOverview] = useState<ProgressOverview | null>(null)
+  const [topicTime, setTopicTime] = useState<TopicTime[]>([])
+  const [quizTrend, setQuizTrend] = useState<QuizTrend[]>([])
+  const [recentActivity, setRecentActivity] = useState<RecentActivity[]>([])
+  const [skillProgress, setSkillProgress] = useState<SkillProgress[]>([])
+  const [loading, setLoading] = useState(true)
 
-  const maxHours = Math.max(...analytics.timeSpentPerTopic.map(t => t.hours))
+  useEffect(() => {
+    loadProgressData()
+  }, [])
+
+  const loadProgressData = async () => {
+    try {
+      setLoading(true)
+      const [overviewData, topicData, quizData, activityData, skillData] = await Promise.all([
+        progressService.getProgressOverview(),
+        progressService.getTimeByTopic(),
+        progressService.getQuizTrend(10),
+        progressService.getRecentActivity(10),
+        progressService.getSkillProgress(),
+      ])
+      
+      setOverview(overviewData)
+      setTopicTime(topicData)
+      setQuizTrend(quizData)
+      setRecentActivity(activityData)
+      setSkillProgress(skillData)
+    } catch (error) {
+      console.error('Error loading progress data:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // Generate personalized insight
+  const getInsight = () => {
+    if (!overview) return null
+    
+    const { current_streak_days, average_quiz_score, completion_percentage } = overview
+    
+    if (current_streak_days >= 7 && average_quiz_score >= 80) {
+      return { message: "You're on fire! Keep this momentum going.", type: 'success' }
+    }
+    if (current_streak_days < 3 && completion_percentage < 50) {
+      return { message: "Consistency is the key. Start small—just 15 minutes today.", type: 'gentle' }
+    }
+    if (average_quiz_score < 60) {
+      return { message: "Struggling with quizzes? Try reviewing before testing yourself.", type: 'guidance' }
+    }
+    if (current_streak_days >= 3) {
+      return { message: `${current_streak_days} days strong. You're building a real habit.`, type: 'success' }
+    }
+    return { message: "You're making progress. Small steps add up.", type: 'neutral' }
+  }
+
+  const getSkillLevel = (proficiency: number): { label: string; color: string } => {
+    if (proficiency >= 80) return { label: 'Strong', color: 'text-emerald-400' }
+    if (proficiency >= 50) return { label: 'Improving', color: 'text-blue-400' }
+    return { label: 'Beginner', color: 'text-slate-400' }
+  }
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-96">
+        <div className="text-center">
+          <div className="w-12 h-12 border-3 border-slate-700 border-t-slate-400 rounded-full animate-spin mx-auto mb-3"></div>
+          <p className="text-sm text-slate-500">Loading your progress...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (!overview) {
+    return (
+      <div className="max-w-2xl mx-auto text-center py-24 px-6">
+        <div className="w-16 h-16 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center mx-auto mb-4">
+          <AlertCircle className="w-8 h-8 text-slate-500" />
+        </div>
+        <h3 className="text-xl font-semibold text-white mb-2">Nothing to show yet</h3>
+        <p className="text-slate-400 mb-6">Watch your first video or complete a quiz to see your learning patterns.</p>
+        <button className="px-5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium transition-colors">
+          Explore Courses
+        </button>
+      </div>
+    )
+  }
+
+  const insight = getInsight()
+  const weekTrend = quizTrend.length >= 2 
+    ? quizTrend[quizTrend.length - 1].score - quizTrend[0].score 
+    : 0
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Learning Analytics</h1>
-        <p className="text-gray-600">Track your progress and insights</p>
-      </div>
-
-      {/* Key Metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <StatCard
-          title="Total Hours"
-          value={analytics.totalHoursLearned.toFixed(1)}
-          icon={Clock}
-          color="primary"
-        />
-        <StatCard
-          title="Avg Quiz Score"
-          value={`${Math.round(analytics.averageQuizScore)}%`}
-          icon={Target}
-          color="success"
-        />
-        <StatCard
-          title="Current Streak"
-          value={analytics.learningStreak}
-          icon={Award}
-          color="warning"
-        />
-        <StatCard
-          title="Videos Completed"
-          value={`${analytics.completedVideos}/${analytics.totalVideos}`}
-          icon={TrendingUp}
-          color="primary"
-        />
-      </div>
-
-      {/* Time Spent Per Topic */}
-      <Card className="p-6">
-        <div className="flex items-center gap-2 mb-6">
-          <BarChart3 className="w-5 h-5 text-primary-600" />
-          <h2 className="text-xl font-semibold text-gray-900">Time Spent by Topic</h2>
+    <div className="max-w-7xl space-y-6">
+      {/* Insight Header - Compact & Personal */}
+      <div className="card-solid p-5 border-l-4 border-blue-500">
+        <div className="flex items-start gap-3">
+          <div className="mt-0.5">
+            {insight?.type === 'success' && <CheckCircle2 className="w-5 h-5 text-emerald-400" />}
+            {insight?.type === 'gentle' && <AlertCircle className="w-5 h-5 text-amber-400" />}
+            {insight?.type === 'guidance' && <TrendingUp className="w-5 h-5 text-blue-400" />}
+            {insight?.type === 'neutral' && <Minus className="w-5 h-5 text-slate-400" />}
+          </div>
+          <div className="flex-1">
+            <p className="text-base text-white font-medium leading-relaxed">{insight?.message}</p>
+          </div>
         </div>
-        
-        <div className="space-y-4">
-          {analytics.timeSpentPerTopic.map(item => (
-            <div key={item.topic}>
-              <div className="flex items-center justify-between mb-2">
-                <span className="font-medium text-gray-900">{item.topic}</span>
-                <span className="text-sm text-gray-600">{item.hours.toFixed(1)} hours</span>
-              </div>
-              <div className="w-full bg-gray-200 rounded-full h-3">
-                <div
-                  className="bg-gradient-to-r from-primary-500 to-primary-600 h-3 rounded-full transition-all duration-500"
-                  style={{ width: `${(item.hours / maxHours) * 100}%` }}
-                />
+      </div>
+
+      {/* Asymmetric Metric Grid */}
+      <div className="grid grid-cols-12 gap-4">
+        {/* Completion Rate - Dominant */}
+        <div className="col-span-12 md:col-span-7 card-elevated p-6">
+          <div className="flex items-start justify-between mb-4">
+            <div>
+              <p className="text-sm text-slate-400 mb-1">Course Progress</p>
+              <div className="flex items-baseline gap-2">
+                <h2 className="text-4xl font-bold text-white tracking-tight">{overview.completion_percentage}%</h2>
+                <span className="text-sm text-slate-500">{overview.completed_videos}/{overview.total_videos} videos</span>
               </div>
             </div>
-          ))}
+            <div className="px-3 py-1 rounded-md bg-slate-800 text-xs font-medium text-slate-300">
+              {overview.completion_percentage >= 70 ? 'Strong pace' : overview.completion_percentage >= 40 ? 'On track' : 'Just started'}
+            </div>
+          </div>
+          
+          {/* Progress Bar */}
+          <div className="relative h-3 bg-slate-800 rounded-full overflow-hidden">
+            <div 
+              className="absolute inset-y-0 left-0 bg-blue-500 rounded-full transition-all duration-700"
+              style={{ width: `${overview.completion_percentage}%` }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent to-white/20"></div>
+            </div>
+          </div>
+          
+          <p className="text-xs text-slate-500 mt-3">
+            {overview.completion_percentage < 100 
+              ? `${100 - overview.completion_percentage}% remaining to complete this learning path` 
+              : 'Learning path completed! Explore new topics.'}
+          </p>
         </div>
-      </Card>
 
-      {/* Quiz Score Trend */}
-      <Card className="p-6">
-        <div className="flex items-center gap-2 mb-6">
-          <TrendingUp className="w-5 h-5 text-green-600" />
-          <h2 className="text-xl font-semibold text-gray-900">Quiz Performance Trend</h2>
-        </div>
+        {/* Secondary Metrics - Compact */}
+        <div className="col-span-12 md:col-span-5 space-y-4">
+          <div className="card-solid p-4">
+            <div className="flex items-center justify-between mb-2">
+              <p className="text-sm text-slate-400">Watch Time</p>
+              <Clock className="w-4 h-4 text-slate-600" />
+            </div>
+            <p className="text-2xl font-bold text-white">{overview.total_watch_time_hours}h</p>
+            <p className="text-xs text-slate-500 mt-1">Total learning time</p>
+          </div>
 
-        <div className="h-64 flex items-end justify-between gap-2">
-          {analytics.quizScoreTrend.map((item, index) => {
-            const height = (item.score / 100) * 100
-            return (
-              <div key={index} className="flex-1 flex flex-col items-center gap-2">
-                <div className="w-full flex flex-col justify-end h-48">
-                  <div
-                    className="w-full bg-gradient-to-t from-green-500 to-green-400 rounded-t-lg transition-all duration-500 hover:from-green-600 hover:to-green-500 relative group"
-                    style={{ height: `${height}%` }}
-                  >
-                    <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-sm font-semibold text-gray-900 opacity-0 group-hover:opacity-100 transition-opacity">
-                      {item.score}%
-                    </span>
-                  </div>
-                </div>
-                <span className="text-xs text-gray-600 rotate-0">
-                  {item.date.split('-').slice(1).join('/')}
+          <div className="card-solid p-4">
+            <div className="flex items-center justify-between mb-2">
+              <p className="text-sm text-slate-400">Quiz Average</p>
+              {weekTrend > 0 ? (
+                <ArrowUpRight className="w-4 h-4 text-emerald-400" />
+              ) : weekTrend < 0 ? (
+                <ArrowDownRight className="w-4 h-4 text-rose-400" />
+              ) : (
+                <Minus className="w-4 h-4 text-slate-600" />
+              )}
+            </div>
+            <div className="flex items-baseline gap-2">
+              <p className="text-2xl font-bold text-white">{overview.average_quiz_score}%</p>
+              {weekTrend !== 0 && (
+                <span className={`text-xs font-medium ${weekTrend > 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  {weekTrend > 0 ? '+' : ''}{weekTrend}%
                 </span>
-              </div>
-            )
-          })}
+              )}
+            </div>
+            <p className="text-xs text-slate-500 mt-1">
+              {overview.average_quiz_score >= 80 ? 'Excellent retention' : overview.average_quiz_score >= 60 ? 'Good progress' : 'Review might help'}
+            </p>
+          </div>
         </div>
-      </Card>
+      </div>
 
-      {/* Insights */}
-      <Card className="p-6 bg-gradient-to-br from-purple-50 to-pink-50">
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">Insights</h2>
-        <div className="space-y-3">
-          <div className="flex items-start gap-3">
-            <div className="w-2 h-2 bg-purple-600 rounded-full mt-2"></div>
-            <p className="text-gray-700">
-              You're on a <strong>{analytics.learningStreak}-day streak</strong>! Keep it up!
-            </p>
+      {/* Focus Areas - Diagnostic Panel */}
+      <div className="card-elevated p-6">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-lg font-semibold text-white">Focus Areas</h2>
+          <p className="text-xs text-slate-500">Where you spend time</p>
+        </div>
+
+        {topicTime.length > 0 ? (
+          <div className="space-y-5">
+            {topicTime.map((topic, idx) => {
+              const isWeak = idx === topicTime.length - 1 && topicTime.length > 1
+              return (
+                <div key={topic.topic} className="group">
+                  <div className="flex items-baseline justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <span className="font-medium text-white">{topic.topic}</span>
+                      {isWeak && (
+                        <span className="text-xs px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                          Needs practice
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-sm font-semibold text-slate-300">{topic.hours}h</span>
+                  </div>
+                  
+                  <div className="relative h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div
+                      className={`absolute inset-y-0 left-0 rounded-full transition-all duration-500 ${
+                        idx === 0 ? 'bg-blue-500' : idx === 1 ? 'bg-slate-500' : 'bg-slate-600'
+                      }`}
+                      style={{ width: `${topic.percentage}%` }}
+                    />
+                  </div>
+
+                  {isWeak && (
+                    <p className="text-xs text-slate-500 mt-2 flex items-center gap-1">
+                      <Target className="w-3 h-3" />
+                      Suggested: Review fundamentals then take a quiz
+                    </p>
+                  )}
+                </div>
+              )
+            })}
           </div>
-          <div className="flex items-start gap-3">
-            <div className="w-2 h-2 bg-purple-600 rounded-full mt-2"></div>
-            <p className="text-gray-700">
-              Your quiz scores have improved by <strong>25%</strong> over the last week
-            </p>
+        ) : (
+          <div className="text-center py-8 text-slate-500 text-sm">
+            No learning history yet. Complete a video to see your focus areas.
           </div>
-          <div className="flex items-start gap-3">
-            <div className="w-2 h-2 bg-purple-600 rounded-full mt-2"></div>
-            <p className="text-gray-700">
-              You've spent the most time on <strong>{analytics.timeSpentPerTopic[0]?.topic}</strong>
+        )}
+      </div>
+
+      {/* Skill Mastery - Confidence Levels */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="card-elevated p-6">
+          <h2 className="text-lg font-semibold text-white mb-6">Skill Confidence</h2>
+          
+          {skillProgress.length > 0 ? (
+            <div className="space-y-4">
+              {skillProgress.slice(0, 6).map((skill) => {
+                const level = getSkillLevel(skill.proficiency)
+                return (
+                  <div key={skill.skill} className="flex items-center justify-between py-3 border-b border-slate-800 last:border-0">
+                    <div className="flex-1">
+                      <p className="font-medium text-white text-sm">{skill.skill}</p>
+                      <p className={`text-xs mt-1 ${level.color}`}>{level.label}</p>
+                    </div>
+                    
+                    {/* Segmented confidence */}
+                    <div className="flex gap-1">
+                      {[1, 2, 3, 4, 5].map((segment) => (
+                        <div
+                          key={segment}
+                          className={`w-2 h-8 rounded-sm ${
+                            segment <= Math.ceil(skill.proficiency / 20)
+                              ? 'bg-blue-500'
+                              : 'bg-slate-800'
+                          } transition-colors duration-300`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          ) : (
+            <div className="text-center py-8 text-slate-500 text-sm">
+              Complete quizzes to track your skill levels.
+            </div>
+          )}
+        </div>
+
+        {/* Streak & Momentum */}
+        <div className="card-elevated p-6">
+          <h2 className="text-lg font-semibold text-white mb-6">Consistency</h2>
+          
+          <div className="flex items-start gap-4 mb-6">
+            <div className="p-3 rounded-lg bg-orange-500/10">
+              <Flame className="w-8 h-8 text-orange-400" />
+            </div>
+            <div>
+              <p className="text-3xl font-bold text-white">{overview.current_streak_days}</p>
+              <p className="text-sm text-slate-400">day streak</p>
+              {overview.current_streak_days >= 7 && (
+                <p className="text-xs text-emerald-400 mt-1 flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3" />
+                  You're building a habit!
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* Micro action */}
+          <div className="p-4 rounded-lg bg-slate-800 border border-slate-700">
+            <p className="text-sm font-medium text-white mb-2">Next Best Action</p>
+            <p className="text-sm text-slate-400 mb-3">
+              {overview.current_streak_days < 3 
+                ? "Watch one video today to keep building your streak."
+                : "Take a quiz on your weakest topic to improve retention."}
             </p>
+            <button className="text-xs font-medium text-blue-400 hover:text-blue-300 flex items-center gap-1 transition-colors">
+              Start now <ChevronRight className="w-3 h-3" />
+            </button>
           </div>
         </div>
-      </Card>
+      </div>
     </div>
   )
 }

@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { Home, Video, Map, BarChart3, BookOpen } from 'lucide-react'
+import { Home, Map, BarChart3, BookOpen } from 'lucide-react'
 import { useLearning } from '../contexts/LearningContext'
 import ProgressBar from './ProgressBar'
 
@@ -8,7 +8,6 @@ const Sidebar = () => {
 
   const navItems = [
     { to: '/dashboard', icon: Home, label: 'Dashboard' },
-    { to: '/roadmap', icon: Map, label: 'Roadmap' },
     { to: '/analytics', icon: BarChart3, label: 'Analytics' },
   ]
 

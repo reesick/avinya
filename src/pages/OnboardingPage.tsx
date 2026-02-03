@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useLearning } from '../contexts/LearningContext'
+import { useAuthStore } from '../store/authStore'
+import { interactionService } from '../services/interactionService'
 import Button from '../components/Button'
 import ChipToggle from '../components/ChipToggle'
 import PillSelector from '../components/PillSelector'
@@ -41,12 +43,13 @@ const TIME_OPTIONS = [
 const OnboardingPage = () => {
   const navigate = useNavigate()
   const { updateOnboarding } = useLearning()
+  const { user } = useAuthStore()
   const [step, setStep] = useState(1)
   const [formData, setFormData] = useState({
     name: '',
     interests: [] as string[],
     goals: [] as string[],
-    preferredLevel: 'beginner' as const,
+    preferredLevel: 'beginner' as 'beginner' | 'intermediate' | 'advanced',
     timeAvailability: '3-5 hours/week',
   })
 
@@ -71,8 +74,23 @@ const OnboardingPage = () => {
     }))
   }
 
-  const handleComplete = () => {
+  const handleComplete = async () => {
     updateOnboarding(formData)
+
+    if (user?.id && formData.interests.length > 0) {
+      try {
+        console.log('Saving interests to backend:', formData.interests)
+        console.log('User ID:', user.id)
+        const result = await interactionService.logSkills(formData.interests)
+        console.log('Skills saved successfully:', result)
+      } catch (error) {
+        console.error('Failed to save skills:', error)
+        // Don't block navigation but log the error
+      }
+    } else {
+      console.warn('Skipping skill sync:', { userId: user?.id, interestsCount: formData.interests.length })
+    }
+
     navigate('/dashboard')
   }
 
